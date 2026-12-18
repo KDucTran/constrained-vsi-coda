@@ -1,0 +1,28 @@
+# Python & compiled C artifacts
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.dll
+*.pkl
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Fresh simulation runs (keep results/reference_paper_outputs/ tracked)
+results/quick_smoke_run/
+results/latest_run/
+results/latest_full_run/
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.lof
+paper/*.lot
+paper/*.loa
+paper/*.synctex.gz

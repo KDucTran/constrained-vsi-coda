@@ -1,0 +1,31 @@
+Condition,Method,Unadjusted_ATS0,Recalibrated_L,Recalibrated_ATS0,Recalibrated_rho0,Recalibrated_Mean_ATS1
+Nominal i.i.d. benchmark,Fixed (h=4),375.88466666666665,15.259765625,376.26,0.25,16.8144
+Nominal i.i.d. benchmark,Score-only VSI,372.87283333333335,15.259765625,378.087875,0.2487913689377105,14.2906
+Nominal i.i.d. benchmark,Trend-aware VSI,367.2766666666666,15.259765625,377.898375,0.2489161272524657,13.1822
+AR(1) autocorrelation phi=0.30 (unadjusted),Fixed (h=4),89.774,22.853515625,373.0995,0.25,18.5628
+AR(1) autocorrelation phi=0.30 (unadjusted),Score-only VSI,71.43016666666666,23.169921875,368.34175,0.2674645896100564,16.820700000000002
+AR(1) autocorrelation phi=0.30 (unadjusted),Trend-aware VSI,71.64916666666667,23.169921875,376.448,0.2617051359019041,14.7413
+AR(1) autocorrelation phi=0.60 (unadjusted),Fixed (h=4),44.931333333333335,25.982421875,128.069,0.25,18.044000000000004
+AR(1) autocorrelation phi=0.60 (unadjusted),Score-only VSI,36.754666666666665,25.982421875,101.542125,0.3153100252727623,17.7478
+AR(1) autocorrelation phi=0.60 (unadjusted),Trend-aware VSI,34.514,25.982421875,103.7335,0.3086490863607223,14.97465
+AR(1) autocorrelation phi=0.60 (AR-residualized),Fixed (h=4),375.88466666666665,15.259765625,376.26,0.25,16.8144
+AR(1) autocorrelation phi=0.60 (AR-residualized),Score-only VSI,372.87283333333335,15.259765625,378.087875,0.2487913689377105,14.2906
+AR(1) autocorrelation phi=0.60 (AR-residualized),Trend-aware VSI,367.2766666666666,15.259765625,377.898375,0.2489161272524657,13.1822
+Measurement noise sigma_e/sigma_0=0.25,Fixed (h=4),278.316,16.138671875,375.364,0.25,17.2848
+Measurement noise sigma_e/sigma_0=0.25,Score-only VSI,266.3595,16.138671875,374.309125,0.250704548012288,14.5837
+Measurement noise sigma_e/sigma_0=0.25,Trend-aware VSI,267.98583333333335,16.138671875,374.312625,0.2507022038062435,13.49745
+Measurement noise sigma_e/sigma_0=0.50,Fixed (h=4),145.13,18.916015625,381.553,0.25,19.0134
+Measurement noise sigma_e/sigma_0=0.50,Score-only VSI,126.61566666666668,18.916015625,378.42875,0.2520639618422226,15.8936
+Measurement noise sigma_e/sigma_0=0.50,Trend-aware VSI,127.485,18.916015625,378.6565,0.2519123532806118,14.65995
+Missing assays p_miss=10% (fallback h=2),Fixed (h=4),414.3233333333333,14.837890625,367.9265,0.2250677105345769,17.7846
+Missing assays p_miss=10% (fallback h=2),Score-only VSI,410.2261666666666,14.908203125,367.7835,0.2283683879238737,15.54825
+Missing assays p_miss=10% (fallback h=2),Trend-aware VSI,423.1956666666667,14.837890625,371.10125,0.2231422691246661,14.67265
+Missing assays p_miss=20% (fallback h=2),Fixed (h=4),460.168,14.521484375,370.2135,0.1999545532510294,19.336
+Missing assays p_miss=20% (fallback h=2),Score-only VSI,466.95,14.591796875,375.833625,0.2045985108437277,17.16275
+Missing assays p_miss=20% (fallback h=2),Trend-aware VSI,483.4785,14.451171875,369.595125,0.1962914824701759,16.62565
+Rounded zeros DL=0.065 (multiplicative replacement),Fixed (h=4),221.93533333333335,17.1953125,378.6815,0.25,17.7094
+Rounded zeros DL=0.065 (multiplicative replacement),Score-only VSI,222.1975,16.9765625,377.927875,0.23461222594390532,15.007349999999999
+Rounded zeros DL=0.065 (multiplicative replacement),Trend-aware VSI,219.41033333333334,16.9765625,377.55375,0.23484470754164144,13.89425
+Rounded zeros DL=0.065 (naive additive replacement),Fixed (h=4),224.446,17.0078125,374.4465,0.25,17.6272
+Rounded zeros DL=0.065 (naive additive replacement),Score-only VSI,227.28783333333334,16.8203125,375.662375,0.23654584785074628,14.9804
+Rounded zeros DL=0.065 (naive additive replacement),Trend-aware VSI,228.46033333333332,16.8203125,375.37175,0.23672898932857891,13.88415

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or experimental benchmark, please cite our article."
+title: "Constrained Evolutionary Policy Optimization for Trend-Aware Adaptive Sampling of Compositional Process Streams"
+license: MIT
+type: software
+authors:
+  - family-names: "Tran"
+    given-names: "Kim Duc"
+    affiliation: "University of Lille, ENSAIT, GEMTEX"
+  - family-names: "Johannssen"
+    given-names: "Arne"
+    affiliation: "University of Hamburg"
+  - family-names: "He"
+    given-names: "Zhenglei"
+  - family-names: "Gautama"
+    given-names: "Sidharta"
+    affiliation: "Ghent University"
+  - family-names: "Tran"
+    given-names: "Kim Phuc"
+    affiliation: "University of Lille, ENSAIT, GEMTEX"
