@@ -36,7 +36,7 @@ constrained-vsi-coda/
 └── results/
     ├── manuscript_tables/          # Clean CSVs matching Tables 2--14 and Figure 1 (via export-tables)
     ├── checks/                     # Verified audit outputs (2D interval-dependent smoothing refit, zero limits)
-    └── reference_paper_outputs/    # Historical baseline archive from initial snapshot (commit 11f51c7)
+  
 ```
 
 ## Quick Start
