@@ -15,7 +15,10 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 from scipy.optimize import differential_evolution, minimize
-from sklearn.svm import OneClassSVM
+try:
+    from sklearn.svm import OneClassSVM
+except ImportError:
+    OneClassSVM = None  # type: ignore[assignment]
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
@@ -207,6 +210,8 @@ def fit_svdd_mewma(phase1: Phase1Model, lam: float = 0.15, seed: int = 42, n_tra
     w_tr = w[150:]
     med_sq = float(np.median(np.sum((w_tr[:350, None, :] - w_tr[None, :350, :]) ** 2, axis=-1)))
     gamma = 1.0 / max(med_sq, 1e-4)
+    if OneClassSVM is None:
+        raise ImportError("scikit-learn is required for SVDD/OneClassSVM. Run: pip install -r requirements.txt")
     oc = OneClassSVM(kernel="rbf", gamma=gamma, nu=0.05)
     oc.fit(w_tr)
     sv = np.ascontiguousarray(oc.support_vectors_, dtype=float)
@@ -221,7 +226,7 @@ DET_MEWMA3 = MultiScaleDetector("MEWMA-3", MEWMA_LAMBDAS, build_inv_covs(PHASE1.
 DET_MEWMA5 = MultiScaleDetector("MEWMA-5-Fast", FAST_LAMBDAS, build_inv_covs(PHASE1.cov, FAST_LAMBDAS), PHASE1)
 DET_CT_MEWMA = MultiScaleDetector("CT-MEWMA-3", MEWMA_LAMBDAS, build_inv_covs(PHASE1.cov, MEWMA_LAMBDAS), PHASE1, continuous_time=True)
 DET_HOT = MultiScaleDetector("Hotelling-T2", np.array([1.0]), build_inv_covs(PHASE1.cov, np.array([1.0])), PHASE1)
-DET_SVDD = fit_svdd_mewma(PHASE1)
+DET_SVDD = fit_svdd_mewma(PHASE1) if OneClassSVM is not None else None
 
 
 @dataclass(frozen=True)

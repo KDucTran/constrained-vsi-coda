@@ -1,22 +1,29 @@
-.PHONY: test verify quick reproduce paper clean
-
 PYTHON ?= python3
+WORKERS ?= 2
 
-test:
-	$(PYTHON) -m unittest discover -s tests -v
+.PHONY: verify tables run-primary run-refits run-onset run-cases run-all clean
 
 verify:
-	$(PYTHON) scripts/verify_paper_tables.py
+	$(PYTHON) run_pipeline.py verify
 
-quick:
-	$(PYTHON) scripts/reproduce_all.py --mode quick
+tables:
+	$(PYTHON) run_pipeline.py export-tables
 
-reproduce:
-	$(PYTHON) scripts/reproduce_all.py --mode full
-	$(PYTHON) scripts/verify_paper_tables.py --results-dir results/latest_full_run
+run-primary:
+	$(PYTHON) run_pipeline.py run --suite primary-stage1 --workers $(WORKERS)
+	$(PYTHON) run_pipeline.py run --suite primary-stage2 --workers $(WORKERS)
 
-paper:
-	cd paper && lualatex -interaction=nonstopmode Manuscript_Clean_EAAI_26_31928.tex && bibtex Manuscript_Clean_EAAI_26_31928 && lualatex -interaction=nonstopmode Manuscript_Clean_EAAI_26_31928.tex && lualatex -interaction=nonstopmode Manuscript_Clean_EAAI_26_31928.tex
+run-refits:
+	$(PYTHON) run_pipeline.py run --suite refits --workers $(WORKERS)
+
+run-onset:
+	$(PYTHON) run_pipeline.py run --suite onset --workers $(WORKERS)
+
+run-cases:
+	$(PYTHON) run_pipeline.py run --suite cases --workers $(WORKERS)
+
+run-all:
+	$(PYTHON) run_pipeline.py run --suite all --workers $(WORKERS)
 
 clean:
-	rm -rf build results/quick_smoke_run results/latest_run __pycache__ src/__pycache__ tests/__pycache__
+	rm -rf build/ results/latest_run/ extensions/checks/

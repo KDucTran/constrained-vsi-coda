@@ -1,0 +1,39 @@
+Source files
+
+The three CSVs are unmodified copies from the data directory of the public
+repository at https://github.com/KDucTran/constrained-vsi-coda/tree/11f51c7d8a2d4ec72192a213193b66883da67023
+
+Particle sizes
+
+european_food_granule_phase1.csv contains 52 historical three-part
+measurements used for the reference fit. The three columns represent the
+medium, small and large fractions.
+
+european_food_granule_phase2.csv contains the 40 simulated observations
+from Table 4 of Nguyen et al. (2025). The simulated distribution changes
+after row 20. The replay uses an illustrative two-hour spacing between rows.
+
+Vives-Mestres, M., Daunis-i-Estadella, J. and Martín-Fernández, J. A. (2014).
+Out-of-Control Signals in Three-Part Compositional T² Control Chart.
+Quality and Reliability Engineering International 30, 337–346.
+https://doi.org/10.1002/qre.1583
+
+Nguyen, T. T. V., Heuchenne, C., Tran, K. D., Tartare, G. and Tran, K. P.
+(2025). SVDD Control Charts Based on MEWMA Technique for Monitoring
+Compositional Data. Computers & Industrial Engineering 201, 110865.
+https://doi.org/10.1016/j.cie.2025.110865
+
+Glass
+
+uci_glass_identification.csv contains 214 glass specimens. The experiment
+compares specimens sampled with replacement from three pools. The source
+does not establish an industrial production order or the mechanism that
+produced each zero. The seven-part model excludes barium. The four-part
+diagnostic retains only Na, Al, Si and Ca.
+
+German, B. (1987). Glass Identification. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5WW2P
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The code licence is separate from rights in the source data.

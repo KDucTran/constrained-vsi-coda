@@ -1,162 +1,120 @@
-# Constrained Evolutionary Policy Optimization for Trend-Aware Adaptive Sampling of Compositional Process Streams
+# Constrained Differential Evolution for Explainable Adaptive Sampling in Compositional Process Monitoring
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
-[![C99 Accelerated](https://img.shields.io/badge/Kernel-ANSI%20C99%20%2B%20NumPy-00599C.svg)](src/fast_tape.c)
-[![Reproducibility CI](https://img.shields.io/badge/Reproducibility-Verified%20Tables%201--10-2ea44f.svg)](scripts/verify_paper_tables.py)
+Official simulation, optimization, and verification repository for the study:
 
-Official reproducibility repository for **Manuscript EAAI-26-31928** submitted to *Engineering Applications of Artificial Intelligence*:
-
-> **Constrained Evolutionary Policy Optimization for Trend-Aware Adaptive Sampling of Compositional Process Streams**
-> Kim Duc Tran, Arne Johannssen, Zhenglei He, Sidharta Gautama, and Kim Phuc Tran
+> **Constrained differential evolution for explainable adaptive sampling in compositional process monitoring**  
+> Kim Duc Tran, Arne Johannssen, Zhenglei He, Sidharta Gautama, and Kim Phuc Tran  
+> *Engineering Applications of Artificial Intelligence* (Manuscript `EAAI-26-31928`)
 
 ## Overview
 
-Industrial chemical, metallurgical, food, and glass manufacturing lines monitor multi-part material proportions on the Aitchison simplex `$\mathcal{S}^D$` via laboratory or destructive assays. Standard variable sampling interval (VSI) control charts schedule the next measurement solely from the instantaneous scalar chart statistic, assigning identical waiting intervals to stagnant and rapidly climbing trajectories that cross the same sub-alarm level.
+This repository provides the complete simulation kernel (Python + optional C tape accelerator `src/fast_tape.c`), offline differential evolution search, monotone 128-bin linear-programming benchmark, exact waiting-time threshold explanation audit, repeated Phase-I reference-uncertainty refits, random intra-interval fault-onset simulations, and semi-synthetic / resampled compositional datasets (European food-granule particle fractions and UCI Glass Identification specimens).
 
-This repository provides a complete, deterministic Common-Random-Number (CRN) simulation, optimization, and industrial evaluation suite implementing:
-
-- **Decoupled detector--scheduler architecture:** Deterministic alarm authority via multi-timescale isometric log-ratio (ilr) Multivariate Exponentially Weighted Moving Average (MEWMA) or Gaussian-kernel Support Vector Data Description (SVDD-MEWMA; Nguyen et al., 2025), paired with a four-parameter monotone scheduler driven by normalized severity `$s_t = Q_t / L_\pi$` and the **time-normalized positive score rate** `$\dot{\Delta}_t^+ = \max_k (q_t^{(k)} - q_{t-1}^{(k)})_+ / (h_t L_\pi)$`.
-- **Exact workload-constrained policy optimization:** Enforces both in-control protection (`$ATS_0 = 370.4$`) and explicit stable sampling-rate budgets (`$\rho_0(\boldsymbol{\theta}, L_{\boldsymbol{\theta}}) \le \bar{\rho}_0 = 0.250$`) with classical neutral initialization (`$h_1 = 1/\bar{\rho}_0 = 4.0$`).
-- **Multi-paradigm 10-seed solver benchmark:** Constrained Differential Evolution (DE), Covariance Matrix Adaptation Evolution Strategy (CMA-ES), Multi-start Nelder--Mead, Multi-seed Random Search, Discretized Markov Decision Process (`$16 \times 8$` MDP) value iteration, Episodic REINFORCE policy-gradient reinforcement learning, and analytical two-interval Markov-chain VSI-MEWMA (Nguyen et al., 2022).
-- **Two real industrial compositional streams (`data/`):**
-  1. **European food-granule particle-size manufacturing (`D = 3`):** `52` Phase-I and `40` Phase-II plant batches.
-  2. **Industrial float-glass eight-oxide chemical compositions (`D = 8`):** `214` specimens exhibiting simultaneous **structural zeros** (`BaO`) and **rounded detection-limit zeros** (`Fe2O3`, `K2O`).
+All policies in the primary comparison are calibrated under simultaneous time-domain constraints on the in-control average time to signal ($\mathrm{ATS}_0 = 370.4$) and the routine measurement-rate ceiling ($\rho_0 \le 0.250$, using conservative design target $b_* = 0.2485$ so achieved rates and upper 95% confidence bounds strictly satisfy the ceiling).
 
 ## Repository Structure
 
 ```text
 constrained-vsi-coda/
-├── .github/workflows/ci.yml           # Automated GitHub Actions CI (unit tests + table audit + smoke run)
-├── CITATION.cff                       # Official GitHub citation metadata
-├── LICENSE                            # MIT License
-├── Makefile                           # One-command targets: test, verify, quick, reproduce, paper
-├── README.md                          # Repository documentation and table-to-code mapping
-├── pyproject.toml                     # Modern Python package configuration
-├── requirements.txt                   # Pin-compatible scientific Python dependencies
-├── data/
-│   ├── DATA_PROVENANCE.md             # Citations, licenses, and zero-structure documentation
-│   ├── european_food_granule_phase1.csv
-│   ├── european_food_granule_phase2.csv
-│   └── uci_glass_identification.csv
-├── src/
-│   ├── __init__.py
-│   ├── fast_tape.c                    # ANSI C99 CRN bisection-secant & trajectory evaluation kernel
-│   ├── core.py                        # Simplex ilr geometry, zero handling, MEWMA/SVDD, auto C compiler
-│   ├── study1_solvers.py              # Study 1: 10-seed solver benchmark (Table 1, Figure 2)
-│   ├── study2_primary.py              # Study 2: 12 primary methods & Phase-I bootstrap (Tables 2-4, Figs 3-4)
-│   └── study3_7_extensions.py         # Studies 3-7: Ablation, Pareto, OC, Steady-State, Robustness, Industrial
-├── scripts/
-│   ├── reproduce_all.py               # Master CLI runner (--mode quick | --mode full)
-│   └── verify_paper_tables.py         # Automated verifier auditing CSVs against Manuscript Tables 1-10
-├── tests/
-│   └── test_reproducibility.py        # Unit tests (ilr isometry, zero replacement, C vs NumPy equivalence)
-├── results/
-│   └── reference_paper_outputs/       # Pre-generated verified CSV outputs backing Tables 1-10 & Figures 2-6
-└── paper/
-    ├── Manuscript_Clean_EAAI_26_31928.tex
-    ├── references.bib
-    └── surnamefirstnat.bst
+├── run_pipeline.py                 # Unified CLI: verify, export-tables, and run simulation suites
+├── Makefile                        # Make shortcuts (make verify, make tables, make run-all)
+├── requirements.txt                # Pinned Python 3.12 dependencies (compatible with Python >= 3.11)
+├── CITATION.cff                    # Citation metadata
+├── LICENSE                         # MIT License (code); see data/SOURCES.txt for dataset provenance
+├── data/                           # Particle-size (Phase I & simulated Phase II) and UCI Glass CSVs
+├── src/                            # Multiscale MEWMA/SVDD core simulator, solvers, and fast_tape.c
+├── revision_s1/                    # Primary common-limit, LP benchmark, startup-matched, Phase-I refits, random onset
+│   ├── verify.py                   # Instant numerical & statistical audit across all block outputs
+│   ├── percentages.py              # Paired Fieller 95% confidence intervals
+│   ├── primary/                    # Stage 1 (180k paths) & Stage 2 (600k paths) common-limit experiments
+│   ├── refits/                     # 10 independent Phase-I (n = 500) reference estimations & recalibrations
+│   ├── onset/                      # Ongoing production with random intra-interval fault onset U ~ Uniform[200, 208)
+│   ├── particle/                   # 40-row particle replay under imposed vs. adaptive initial follow-up
+│   ├── review_primary/             # Separate 12-policy individually calibrated detector comparison
+│   └── secondary/                  # Archived outputs for solver budgets, state variants, workload curves, stress tests
+├── extensions/                     # C-accelerated particle, 7-part/4-part glass, and rounded-zero checks
+└── results/
+    ├── manuscript_tables/          # Clean CSVs matching Tables 2--14 and Figure 1 (via export-tables)
+    ├── checks/                     # Verified audit outputs (2D interval-dependent smoothing refit, zero limits)
+    └── reference_paper_outputs/    # Historical baseline archive from initial snapshot (commit 11f51c7)
 ```
 
-## Installation
+## Quick Start
 
-Requires **Python 3.10+** and optionally `gcc` or `clang` (automatically detected on first run to compile `src/fast_tape.c` into `build/libfasttape.so` / `.dylib`; if no C compiler is present, `src/core.py` falls back automatically to vectorized NumPy).
+### 1. Environment Setup
+
+Use Python 3.12 (or Python 3.11+) on Linux/macOS with `gcc` or `clang` available on `PATH` for C tape acceleration:
 
 ```bash
-git clone https://github.com/<your-org>/constrained-vsi-coda.git
-cd constrained-vsi-coda
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Reproducing the Results
+*(Note: `run_pipeline.py` automatically pins `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, and `MKL_NUM_THREADS=1` for deterministic floating-point reductions.)*
 
-### 1. Instant Audit & Fast Smoke Test (~20 seconds)
+### 2. Instant Verification & Standardized Table Export (~3 seconds)
 
-Run unit tests, audit all reference CSVs against **Tables 1--10** of the paper, and execute a scaled end-to-end smoke reproduction across CRN calibration, steady-state monitoring, SVDD-MEWMA, and both real industrial datasets:
+Verify all alarm-limit interpolations, measurement-rate identities, all 19,204,735 threshold waiting-time explanations, paired $t$ and Fieller intervals, Phase-I refits, random-onset decompositions, and case-study traces without re-running multi-hour simulations:
 
 ```bash
-# 1. Run unit tests (Helmert ilr isometry, zero replacement, C-vs-NumPy kernel equivalence)
-python -m unittest discover -s tests -v
-
-# 2. Verify every paper table (Tables 1--10) against reference CSV outputs
-python scripts/verify_paper_tables.py
-
-# 3. Run ~20-second end-to-end smoke pipeline
-python scripts/reproduce_all.py --mode quick
+python run_pipeline.py verify
+python run_pipeline.py export-tables
 ```
 
-### 2. Full 10-Seed Paper Reproduction (Exact Tables 1--10 & Figures 2--6)
+All 13 empirical manuscript tables (`Table_02_...csv` through `Table_14_...csv`) and `Figure_01_delay_workload_curves.csv` are written to `results/manuscript_tables/` using the exact standardized policy and metric names of the revised paper.
 
-Execute the complete multi-seed simulation and industrial validation pipeline (writes fresh CSVs to `results/latest_full_run/` and can then be audited with `verify_paper_tables.py`):
+### 3. Recomputing Simulations from Scratch
+
+To recompute specific experimental suites or regenerate all results end-to-end:
 
 ```bash
-python scripts/reproduce_all.py --mode full
-python scripts/verify_paper_tables.py --results-dir results/latest_full_run
+# Primary common-limit comparison & 600,000-path limit refinement (Tables 3, 4, 5, 6)
+python run_pipeline.py run --suite primary-stage1
+python run_pipeline.py run --suite primary-stage2 --workers 4
+
+# Ten independent Phase-I (n = 500) reference estimations & recalibrations (Table 7)
+python run_pipeline.py run --suite refits --workers 4
+
+# Ongoing production with uniform intra-interval fault onset on [200, 208) (Table 8)
+python run_pipeline.py run --suite onset
+
+# Particle-size & Glass composition experiments + 40-row replay (Table 14)
+python run_pipeline.py run --suite particle-replay
+python run_pipeline.py run --suite cases
+
+# Additional detector, state/smoothing, workload trade-off, held-out & stress suites (Tables 2, 9--13, Figure 1)
+python run_pipeline.py run --suite search
+python run_pipeline.py run --suite detectors-12 --workers 4
+python run_pipeline.py run --suite smoothing
+python run_pipeline.py run --suite ablations
+python run_pipeline.py run --suite heldout
+python run_pipeline.py run --suite robustness
+python run_pipeline.py run --suite zero-limits
+
+# Or run the entire pipeline sequentially:
+python run_pipeline.py run --suite all --workers 4
 ```
 
-Individual stages can also be executed independently:
+## Manuscript Table-to-Code Mapping
 
-```bash
-python scripts/reproduce_all.py --mode full --stage 1     # Study 1: 10-seed solver benchmark
-python scripts/reproduce_all.py --mode full --stage 2     # Study 2: 12-method primary benchmark & bootstrap
-python scripts/reproduce_all.py --mode full --stage 3_7   # Studies 3-7: Ablations, Pareto, OC, Robustness, Industrial
-```
-
-### 3. Compiling the LaTeX Manuscript
-
-```bash
-cd paper
-lualatex Manuscript_Clean_EAAI_26_31928.tex
-bibtex Manuscript_Clean_EAAI_26_31928
-lualatex Manuscript_Clean_EAAI_26_31928.tex
-lualatex Manuscript_Clean_EAAI_26_31928.tex
-```
-
-## Mapping Manuscript Tables & Figures to Code and CSV Outputs
-
-| Manuscript Artifact | Description | Source Script | Output CSV in `results/reference_paper_outputs/` |
-| :--- | :--- | :--- | :--- |
-| **Table 1 & Figure 2** | 10-seed solver benchmark (`B = 50..500`: CMA-ES, DE, Nelder--Mead, Random Search, REINFORCE, MDP) | `src/study1_solvers.py` | `study1_solver_summary.csv`, `study1_solver_10seeds.csv` |
-| **Table 2, Figure 3, Figure 4** | Locked parameters, `12/12` independent `ATS_0` 95% CIs, `rho_0`, and interval occupancy `P_0(h)` | `src/study2_primary.py`, `src/study3_7_extensions.py` | `study2_primary_summary.csv`, `study2_primary_per_seed.csv` |
-| **Table 3** | Zero-state `ATS_1`, calibration-adjusted `ATS_1^adj`, `J_rel`, and post-fault assays `E[N_1]` | `src/study2_primary.py`, `src/study3_7_extensions.py` | `study2_primary_summary.csv` |
-| **Table 4 & Section 5.3** | Paired 10-seed contrasts (`kappa_pi` propagated CIs) & 10-replicate finite Phase-I (`N_I = 500`) bootstrap | `src/study2_primary.py`, `src/study3_7_extensions.py` | `study2_paired_contrasts.csv`, `study2_finite_phase1_bootstrap.csv` |
-| **Table 5** | 5-way temporal state & continuous-time MEWMA smoothing ablation at matched `rho_0 = 0.250` | `src/study3_7_extensions.py` | `study3_state_ablation.csv` |
-| **Table 6 & Figure 5** | Delay--workload Pareto frontier across `rho_bar_0 in {0.180, 0.220, 0.250, 0.320, 0.400, 0.465}` | `src/study3_7_extensions.py` | `study4_pareto_frontier.csv` |
-| **Table 7 & Figure 6a** | Out-of-sample OC curves (`delta in [0.25, 2.00]`) & 3 held-out unseen fault structures | `src/study3_7_extensions.py` | `study5_oc_and_heldout.csv` |
-| **Table 8** | Physical-time steady-state (`T_warm = 200`, intra-interval onset) & candidate action-set sensitivity | `src/study3_7_extensions.py` | `study5_physical_steady_state.csv`, `study5_action_set_sensitivity.csv` |
-| **Table 9** | Robustness suite: AR(1) serial correlation, measurement noise, missing assays, rounded zeros | `src/study3_7_extensions.py` | `study6_robustness.csv` |
-| **Table 10 & Figure 6b** | Real industrial streams: European food-granule (`D = 3`) & UCI float-glass oxides (`D = 8`) | `src/study3_7_extensions.py` | `study7a_industrial_granule.csv`, `study7b_industrial_glass.csv` |
-
-## Strict Disjoint Random-Stream Partition
-
-To prevent optimistic calibration or selection leakage, all random number generators (`numpy.random.default_rng`) use strictly non-overlapping seed blocks:
-
-| Pipeline Stage | Seed Partition | Purpose |
+| Manuscript Item | Script(s) | Standardized Output Table |
 | :--- | :--- | :--- |
-| Phase-I Baseline Reference | `7` (`7501..7510` for finite `N_I = 500` outer bootstrap) | Estimate baseline ilr mean and covariance |
-| SVDD-MEWMA Boundary Training | `42` | Fit Gaussian-kernel One-Class SVM support vectors |
-| CRN Optimization Tapes | `9001..9199` | Pre-compute fixed CRN innovation streams for solver search |
-| Multi-Seed Optimizer Initialization | `7001..7010` (`10` independent runs per solver) | Quantify inter-seed solver convergence and dispersion |
-| Uncensored Fine Calibration | `6101..6110` (`max_obs = 8000`, zero censoring) | Lock final alarm thresholds `L_pi` and local slopes `kappa_pi` |
-| Independent Zero-State Test Evaluation | `101, 202, ..., 1010` (`10` outer blocks) | Unbiased out-of-sample `ATS_0`, `ATS_1`, and paired `t`-intervals (`df = 9`) |
-| Physical-Time Steady-State Evaluation | `2101, 2202, ..., 3010` (`10` outer blocks) | `T_warm = 200` steady-state delay with random intra-interval fault onset |
-| Industrial Plant Streams | `8101..8503`, `9501`, `9601` | Granule manufacturing (`D = 3`) and float-glass oxide (`D = 8`) validation |
+| **Table 2** (Search budgets & dispersion) | `src/study1_solvers.py`, `check_search.py` | `results/manuscript_tables/Table_02_solver_screening.csv` |
+| **Table 3** (In-control $\mathrm{ATS}_0$, $\rho_0$, interval shares) | `revision_s1/primary/comparison.py`, `precision.py` | `results/manuscript_tables/Table_03_in_control_validation.csv` |
+| **Table 4** (Zero-state detection delays & LP benchmark) | `revision_s1/primary/comparison.py`, `precision.py` | `results/manuscript_tables/Table_04_startup_detection_delay.csv` |
+| **Table 5** (Per-decision threshold advances $a_t$) | `revision_s1/primary/precision_decisions.py` | `results/manuscript_tables/Table_05_growth_term_decisions.csv` |
+| **Table 6** (First follow-up $B_j$ vs. later waits) | `revision_s1/primary/precision_first.py` | `results/manuscript_tables/Table_06_startup_time_decomposition.csv` |
+| **Table 7** (10 independent Phase-I reference refits) | `revision_s1/refits/refits.py` | `results/manuscript_tables/Table_07_phase1_reference_refits.csv` |
+| **Table 8** (Random intra-interval fault onset) | `revision_s1/onset/random_onset.py`, `decompose.py` | `results/manuscript_tables/Table_08_ongoing_random_onset.csv` |
+| **Table 9** (12-policy & Gaussian kernel detector) | `revision_s1/review_primary/replay.py`, `replay_locked.py` | `results/manuscript_tables/Table_09_additional_detectors.csv` |
+| **Table 10** (Scheduling variables & varying memory) | `check_ablations.py`, `check_smoothing.py` | `results/manuscript_tables/Table_10_state_and_filter_variants.csv` |
+| **Figure 1 & Table 11** (Delay--workload trade-off) | `check_ablations.py` (`--part budget`) | `results/manuscript_tables/Table_11_delay_workload_calibration.csv` |
+| **Table 12** (Held-out shifts & unseen mechanisms) | `check_heldout.py` | `results/manuscript_tables/Table_12_heldout_shifts_and_mechanisms.csv` |
+| **Table 13** (Autocorrelation, noise, loss, censoring) | `replay_robustness.py`, `check_zero_limits.py` | `results/manuscript_tables/Table_13_model_departure_stress.csv` |
+| **Table 14** (Particle sizes & UCI Glass pools) | `extensions/check_cases.py`, `particle_followup.py` | `results/manuscript_tables/Table_14_particle_and_glass_cases.csv` |
 
-## Citation
+## Data Provenance & Licensing
 
-```bibtex
-@article{tran2027constrained,
-  title   = {Constrained Evolutionary Policy Optimization for Trend-Aware Adaptive Sampling of Compositional Process Streams},
-  author  = {Tran, Kim Duc and Johannssen, Arne and He, Zhenglei and Gautama, Sidharta and Tran, Kim Phuc},
-  journal = {Engineering Applications of Artificial Intelligence},
-  year    = {2027},
-  note    = {Manuscript EAAI-26-31928}
-}
-```
-
-## License
-
-Released under the [MIT License](LICENSE). See [`data/DATA_PROVENANCE.md`](data/DATA_PROVENANCE.md) for original dataset attributions and licenses.
+Code in this repository is released under the [MIT License](LICENSE). Source attributions and licences for the historical European food-granule measurements (`Vives-Mestres et al., 2014`; `Nguyen et al., 2025`) and the UCI Glass Identification dataset (`German, 1987`, CC BY 4.0) are documented in [`data/SOURCES.txt`](data/SOURCES.txt).

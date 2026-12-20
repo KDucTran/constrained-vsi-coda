@@ -1,20 +1,24 @@
 cff-version: 1.2.0
-message: "If you use this software or experimental benchmark, please cite our article."
-title: "Constrained Evolutionary Policy Optimization for Trend-Aware Adaptive Sampling of Compositional Process Streams"
-license: MIT
+message: "If you use this software or benchmark suite, please cite the associated article."
+title: "Constrained differential evolution for explainable adaptive sampling in compositional process monitoring"
 type: software
+license: MIT
+repository-code: "https://github.com/KDucTran/constrained-vsi-coda"
 authors:
   - family-names: "Tran"
     given-names: "Kim Duc"
-    affiliation: "University of Lille, ENSAIT, GEMTEX"
   - family-names: "Johannssen"
     given-names: "Arne"
-    affiliation: "University of Hamburg"
   - family-names: "He"
     given-names: "Zhenglei"
   - family-names: "Gautama"
     given-names: "Sidharta"
-    affiliation: "Ghent University"
   - family-names: "Tran"
     given-names: "Kim Phuc"
-    affiliation: "University of Lille, ENSAIT, GEMTEX"
+keywords:
+  - differential evolution
+  - evolutionary optimization
+  - adaptive sampling
+  - compositional process monitoring
+  - explainable artificial intelligence
+  - measurement workload

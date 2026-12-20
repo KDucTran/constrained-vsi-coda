@@ -1,0 +1,235 @@
+Solver,Family,Seed,Budget,criterion
+Random search,Rate,7001,50,0.7711001869676082
+Random search,Rate,7001,100,0.7361159128699903
+Random search,Rate,7001,250,0.7361159128699903
+Random search,Rate,7001,500,0.7361159128699903
+Nelder-Mead,Rate,7001,50,0.7346544460510678
+Nelder-Mead,Rate,7001,100,0.7305454443418673
+Nelder-Mead,Rate,7001,250,0.7304187519925416
+Nelder-Mead,Rate,7001,500,0.729059567473958
+Covariance adaptation,Rate,7001,50,0.7349508500841418
+Covariance adaptation,Rate,7001,100,0.732939522339511
+Covariance adaptation,Rate,7001,250,0.7289051355429501
+Covariance adaptation,Rate,7001,500,0.7271439425658937
+Differential evolution,Rate,7001,50,0.7413878595035238
+Differential evolution,Rate,7001,100,0.7327026055322375
+Differential evolution,Rate,7001,250,0.7291686648811659
+Differential evolution,Rate,7001,500,0.7282741219095386
+Differential evolution,Score only,7001,50,0.8341312254885193
+Differential evolution,Score only,7001,100,0.8182798918416052
+Differential evolution,Score only,7001,250,0.8036381976157573
+Differential evolution,Score only,7001,500,0.802848462547202
+Policy gradient,Rate,7001,50,0.9175313536112337
+Policy gradient,Rate,7001,100,0.9175313536112337
+Policy gradient,Rate,7001,250,0.7880293945277301
+Policy gradient,Rate,7001,500,0.7880293945277301
+Random search,Rate,7002,50,0.7479663699511112
+Random search,Rate,7002,100,0.7479663699511112
+Random search,Rate,7002,250,0.7360553154434639
+Random search,Rate,7002,500,0.7356894009729118
+Nelder-Mead,Rate,7002,50,0.7864021537552808
+Nelder-Mead,Rate,7002,100,0.7534006632133231
+Nelder-Mead,Rate,7002,250,0.7513199290187355
+Nelder-Mead,Rate,7002,500,0.7291066103091955
+Covariance adaptation,Rate,7002,50,0.7521687674080278
+Covariance adaptation,Rate,7002,100,0.7312427220613916
+Covariance adaptation,Rate,7002,250,0.7285333735982911
+Covariance adaptation,Rate,7002,500,0.7269198336583683
+Differential evolution,Rate,7002,50,0.7509946239671297
+Differential evolution,Rate,7002,100,0.7477782424511713
+Differential evolution,Rate,7002,250,0.72935904518763
+Differential evolution,Rate,7002,500,0.7289635359188049
+Differential evolution,Score only,7002,50,0.8313302213533129
+Differential evolution,Score only,7002,100,0.8040770245786417
+Differential evolution,Score only,7002,250,0.801347826440639
+Differential evolution,Score only,7002,500,0.8006267164790698
+Policy gradient,Rate,7002,100,0.8053389511150076
+Policy gradient,Rate,7002,250,0.784736084526841
+Policy gradient,Rate,7002,500,0.784736084526841
+Random search,Rate,7003,50,0.7385322754202475
+Random search,Rate,7003,100,0.7385322754202475
+Random search,Rate,7003,250,0.7385322754202475
+Random search,Rate,7003,500,0.7365854088571853
+Nelder-Mead,Rate,7003,50,0.7437918654493045
+Nelder-Mead,Rate,7003,100,0.7428879120388823
+Nelder-Mead,Rate,7003,250,0.7318639007950912
+Nelder-Mead,Rate,7003,500,0.7318639007950912
+Covariance adaptation,Rate,7003,50,0.7347644044114645
+Covariance adaptation,Rate,7003,100,0.7332384898410231
+Covariance adaptation,Rate,7003,250,0.7303738415802322
+Covariance adaptation,Rate,7003,500,0.7289475271598823
+Differential evolution,Rate,7003,50,0.7677657856366236
+Differential evolution,Rate,7003,100,0.7626644758055086
+Differential evolution,Rate,7003,250,0.740004060865992
+Differential evolution,Rate,7003,500,0.7286202220134992
+Differential evolution,Score only,7003,50,0.801216702717596
+Differential evolution,Score only,7003,100,0.801216702717596
+Differential evolution,Score only,7003,250,0.801216702717596
+Differential evolution,Score only,7003,500,0.8008227929839624
+Policy gradient,Rate,7003,100,0.8098459160149695
+Policy gradient,Rate,7003,250,0.8098459160149695
+Policy gradient,Rate,7003,500,0.8098459160149695
+Random search,Rate,7004,50,0.7363760761770806
+Random search,Rate,7004,100,0.7363760761770806
+Random search,Rate,7004,250,0.7327145662695806
+Random search,Rate,7004,500,0.7327145662695806
+Nelder-Mead,Rate,7004,50,0.7509329323380725
+Nelder-Mead,Rate,7004,100,0.7505015372068768
+Nelder-Mead,Rate,7004,250,0.7341766269325095
+Nelder-Mead,Rate,7004,500,0.7341766269325095
+Covariance adaptation,Rate,7004,50,0.7479746928136772
+Covariance adaptation,Rate,7004,100,0.7339084799608165
+Covariance adaptation,Rate,7004,250,0.7311307565555295
+Covariance adaptation,Rate,7004,500,0.7279959418561004
+Differential evolution,Rate,7004,50,0.7450673663296147
+Differential evolution,Rate,7004,100,0.7341936664483466
+Differential evolution,Rate,7004,250,0.7328197462928218
+Differential evolution,Rate,7004,500,0.7281183044743746
+Differential evolution,Score only,7004,50,0.8228398785239672
+Differential evolution,Score only,7004,100,0.808971042046208
+Differential evolution,Score only,7004,250,0.801928600793364
+Differential evolution,Score only,7004,500,0.8009949133763122
+Policy gradient,Rate,7004,100,0.7999632321919833
+Policy gradient,Rate,7004,250,0.791568329483774
+Policy gradient,Rate,7004,500,0.7861559947210168
+Random search,Rate,7005,50,0.7467534132831378
+Random search,Rate,7005,100,0.7448695730203795
+Random search,Rate,7005,250,0.7448695730203795
+Random search,Rate,7005,500,0.7434748767027229
+Nelder-Mead,Rate,7005,50,0.7337695630586649
+Nelder-Mead,Rate,7005,100,0.7334868789119344
+Nelder-Mead,Rate,7005,250,0.7334281136874707
+Nelder-Mead,Rate,7005,500,0.7334281136874707
+Covariance adaptation,Rate,7005,50,0.7391570335596144
+Covariance adaptation,Rate,7005,100,0.7282706245099183
+Covariance adaptation,Rate,7005,250,0.7278170126375495
+Covariance adaptation,Rate,7005,500,0.7271019931741938
+Differential evolution,Rate,7005,50,0.741662325228452
+Differential evolution,Rate,7005,100,0.7363359424087847
+Differential evolution,Rate,7005,250,0.7280287461919878
+Differential evolution,Rate,7005,500,0.7277579158860412
+Differential evolution,Score only,7005,50,0.8233183197265224
+Differential evolution,Score only,7005,100,0.8215069978978897
+Differential evolution,Score only,7005,250,0.8035975736641106
+Differential evolution,Score only,7005,500,0.8013372963782937
+Policy gradient,Rate,7005,50,0.8449526253552089
+Policy gradient,Rate,7005,100,0.8447898507581945
+Policy gradient,Rate,7005,250,0.7846940428116413
+Policy gradient,Rate,7005,500,0.7846940428116413
+Random search,Rate,7006,50,0.7367555747542313
+Random search,Rate,7006,100,0.7367555747542313
+Random search,Rate,7006,250,0.7367555747542313
+Random search,Rate,7006,500,0.7367555747542313
+Nelder-Mead,Rate,7006,50,0.7981987746611345
+Nelder-Mead,Rate,7006,100,0.7971048207103704
+Nelder-Mead,Rate,7006,250,0.7677953061420226
+Nelder-Mead,Rate,7006,500,0.7300955059957827
+Covariance adaptation,Rate,7006,50,0.7353041146845664
+Covariance adaptation,Rate,7006,100,0.729901792724824
+Covariance adaptation,Rate,7006,250,0.7289694993408787
+Covariance adaptation,Rate,7006,500,0.7269896722209364
+Differential evolution,Rate,7006,50,0.7572435610914179
+Differential evolution,Rate,7006,100,0.7447697468111937
+Differential evolution,Rate,7006,250,0.7356629018381955
+Differential evolution,Rate,7006,500,0.728038664881508
+Differential evolution,Score only,7006,50,0.8260590093871464
+Differential evolution,Score only,7006,100,0.8204771167212007
+Differential evolution,Score only,7006,250,0.8053063238390281
+Differential evolution,Score only,7006,500,0.8009867078867451
+Policy gradient,Rate,7006,50,0.8084109009226677
+Policy gradient,Rate,7006,100,0.8084109009226677
+Policy gradient,Rate,7006,250,0.7842602310372666
+Policy gradient,Rate,7006,500,0.7842602310372666
+Random search,Rate,7007,50,0.73919515533662
+Random search,Rate,7007,100,0.73919515533662
+Random search,Rate,7007,250,0.7390312423321201
+Random search,Rate,7007,500,0.7325454682618348
+Nelder-Mead,Rate,7007,50,0.7523057382031408
+Nelder-Mead,Rate,7007,100,0.7512141897760347
+Nelder-Mead,Rate,7007,250,0.7506634200513413
+Nelder-Mead,Rate,7007,500,0.7306355582319976
+Covariance adaptation,Rate,7007,50,0.7608635801636113
+Covariance adaptation,Rate,7007,100,0.7322441159035629
+Covariance adaptation,Rate,7007,250,0.7278210857543603
+Covariance adaptation,Rate,7007,500,0.7271525455615157
+Differential evolution,Rate,7007,50,0.7753031197718544
+Differential evolution,Rate,7007,100,0.7564161506728843
+Differential evolution,Rate,7007,250,0.7317863886274729
+Differential evolution,Rate,7007,500,0.7279274328129601
+Differential evolution,Score only,7007,50,0.8173798036196557
+Differential evolution,Score only,7007,100,0.8173798036196557
+Differential evolution,Score only,7007,250,0.8151249409767181
+Differential evolution,Score only,7007,500,0.8041471897963545
+Policy gradient,Rate,7007,50,0.8142927434975578
+Policy gradient,Rate,7007,100,0.8142927434975578
+Policy gradient,Rate,7007,250,0.7880877651972573
+Policy gradient,Rate,7007,500,0.7850360648297486
+Random search,Rate,7008,50,0.7427822016696307
+Random search,Rate,7008,100,0.7407701954225389
+Random search,Rate,7008,250,0.7344291570481649
+Random search,Rate,7008,500,0.7323140306380495
+Nelder-Mead,Rate,7008,50,0.8127257878270516
+Nelder-Mead,Rate,7008,100,0.7540637691851527
+Nelder-Mead,Rate,7008,250,0.7293339020400975
+Nelder-Mead,Rate,7008,500,0.7293339020400975
+Covariance adaptation,Rate,7008,50,0.7374897636319663
+Covariance adaptation,Rate,7008,100,0.7340135004300248
+Covariance adaptation,Rate,7008,250,0.7292926292045485
+Covariance adaptation,Rate,7008,500,0.7275770468829417
+Differential evolution,Rate,7008,50,0.7485624112883975
+Differential evolution,Rate,7008,100,0.7478141874119388
+Differential evolution,Rate,7008,250,0.7303744137973964
+Differential evolution,Rate,7008,500,0.7282223906656358
+Differential evolution,Score only,7008,50,0.8175047705488622
+Differential evolution,Score only,7008,100,0.8156671865097362
+Differential evolution,Score only,7008,250,0.80381615079263
+Differential evolution,Score only,7008,500,0.8010801992368795
+Policy gradient,Rate,7008,250,0.7978131822105542
+Policy gradient,Rate,7008,500,0.7962044903172897
+Random search,Rate,7009,50,0.7633568717554519
+Random search,Rate,7009,100,0.7392171221136843
+Random search,Rate,7009,250,0.7353627225129613
+Random search,Rate,7009,500,0.7353627225129613
+Nelder-Mead,Rate,7009,50,0.7882237527450149
+Nelder-Mead,Rate,7009,100,0.7801213445585671
+Nelder-Mead,Rate,7009,250,0.7347247647460013
+Nelder-Mead,Rate,7009,500,0.7347247647460013
+Covariance adaptation,Rate,7009,50,0.7369488115808313
+Covariance adaptation,Rate,7009,100,0.7321329510270461
+Covariance adaptation,Rate,7009,250,0.7309821738942157
+Covariance adaptation,Rate,7009,500,0.7279067873278666
+Differential evolution,Rate,7009,50,0.7343142119370547
+Differential evolution,Rate,7009,100,0.7319761481803967
+Differential evolution,Rate,7009,250,0.7288151235253427
+Differential evolution,Rate,7009,500,0.7273535798845613
+Differential evolution,Score only,7009,50,0.8208164732580008
+Differential evolution,Score only,7009,100,0.8208164732580008
+Differential evolution,Score only,7009,250,0.8011916805257606
+Differential evolution,Score only,7009,500,0.8011916805257606
+Policy gradient,Rate,7009,100,0.8157450643239749
+Policy gradient,Rate,7009,250,0.8083668577183631
+Policy gradient,Rate,7009,500,0.8083668577183631
+Random search,Rate,7010,50,0.7510223011961411
+Random search,Rate,7010,100,0.7368157113189191
+Random search,Rate,7010,250,0.7368157113189191
+Random search,Rate,7010,500,0.7357395581559447
+Nelder-Mead,Rate,7010,50,0.7400213975038558
+Nelder-Mead,Rate,7010,100,0.7304347420838132
+Nelder-Mead,Rate,7010,250,0.7302917521114302
+Nelder-Mead,Rate,7010,500,0.730234350488776
+Covariance adaptation,Rate,7010,50,0.7336010514414458
+Covariance adaptation,Rate,7010,100,0.7323128793026876
+Covariance adaptation,Rate,7010,250,0.7285275024291524
+Covariance adaptation,Rate,7010,500,0.7271803423356479
+Differential evolution,Rate,7010,50,0.735785307689726
+Differential evolution,Rate,7010,100,0.735785307689726
+Differential evolution,Rate,7010,250,0.7293222725067999
+Differential evolution,Rate,7010,500,0.7278274636242429
+Differential evolution,Score only,7010,50,0.8351314909049103
+Differential evolution,Score only,7010,100,0.8077032687482762
+Differential evolution,Score only,7010,250,0.8009615621633097
+Differential evolution,Score only,7010,500,0.8007929613218643
+Policy gradient,Rate,7010,50,0.7917370217506656
+Policy gradient,Rate,7010,100,0.7917370217506656
+Policy gradient,Rate,7010,250,0.7917370217506656
+Policy gradient,Rate,7010,500,0.7917370217506656

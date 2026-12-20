@@ -1,28 +1,23 @@
-# Python & compiled C artifacts
-__pycache__/
-*.py[cod]
+# Compiled C kernel & Python bytecode
+build/
 *.so
 *.dylib
 *.dll
-*.pkl
-build/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
 .venv/
 venv/
-.pytest_cache/
+env/
 
-# Fresh simulation runs (keep results/reference_paper_outputs/ tracked)
-results/quick_smoke_run/
+# Scratch / temporary run directories
 results/latest_run/
-results/latest_full_run/
+extensions/checks/
+case_run/
+.DS_Store
 
-# LaTeX build intermediates
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/*.lof
-paper/*.lot
-paper/*.loa
-paper/*.synctex.gz
+# Optional local Vietnamese update guide (remove this line if you wish to commit it)
+HUONG_DAN_CAP_NHAT_GITHUB_VI.md
+sync_to_local_clone.sh
